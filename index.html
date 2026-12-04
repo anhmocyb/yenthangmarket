@@ -70,7 +70,7 @@ Hoặc bấm <b>“Sao chép link cửa hàng”</b> rồi dán vào Chrome / Sa
 
   if (inApp) {
     document.getElementById('hd').style.display = 'block';
-    if (android) { setTimeout(function () { location.href = link; }, 400); }
+    if (android || ios) { setTimeout(function () { location.href = link; }, 300); }
   } else {
     location.replace(target);
   }
