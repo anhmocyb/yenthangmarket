@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yên Thắng Market – Sắc màu Yên Thắng</title>
+<meta property="og:title" content="Yên Thắng Market – Sắc màu Yên Thắng">
+<meta property="og:description" content="Gian hàng số Trường TH&amp;THCS Yên Thắng – đặc sản quê hương Lục Yên. Bấm để xem và đặt hàng.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1AzvrrUnV_7b3gWtniSjw39RyPTDdRTKM=w1200">
+<meta property="og:type" content="website">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fdf6ec;color:#3b2414;text-align:center}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+.hero{width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover;background:#eadfcf}
+h1{font-size:24px;margin:16px 0 4px;color:#a0261b;letter-spacing:1px}
+.sub{margin:0 0 20px;color:#7a5a40}
+.btn{display:block;padding:16px;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none;margin:12px 0;width:100%;box-sizing:border-box;cursor:pointer;font-family:inherit}
+.main{background:#c0392b;color:#fff;border:0}
+.alt{background:#fff;color:#a0261b;border:2px solid #c0392b}
+.guide{background:#fff;border-radius:14px;padding:14px;text-align:left;font-size:15px;line-height:1.6;margin-top:16px;display:none}
+.guide b{color:#a0261b}
+.dots{font-size:20px;font-weight:900}
+.note{font-size:13px;color:#8a7a6a;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img class="hero" src="https://lh3.googleusercontent.com/d/1AzvrrUnV_7b3gWtniSjw39RyPTDdRTKM=w900" alt="Gian hàng Yên Thắng Market">
+<h1>YÊN THẮNG MARKET</h1>
+<p class="sub">Sắc màu Yên Thắng – Hướng tới tương lai</p>
+<a id="nutVao" class="btn main" href="#">🛒 Vào cửa hàng</a>
+<button id="nutCopy" class="btn alt" type="button">📋 Sao chép link cửa hàng</button>
+<div id="hd" class="guide">
+<b>Nếu bấm “Vào cửa hàng” mà trang bị trắng:</b><br>
+1. Bấm dấu <span class="dots">⋯</span> (hoặc <span class="dots">⋮</span>) ở góc trên bên phải màn hình.<br>
+2. Chọn <b>“Mở bằng trình duyệt”</b> (hoặc “Mở trong Chrome / Safari”).<br>
+Hoặc bấm <b>“Sao chép link cửa hàng”</b> rồi dán vào Chrome / Safari.
+</div>
+<p class="note">Trường TH&amp;THCS Yên Thắng – Lục Yên, Lào Cai</p>
+</div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzaP842A03pCOATdV-JLRpqddmqWo4o8_OPDv0KfyY6a_M706fXZfHB2OBJiGsnZ9Wz3A/exec';
+  var target = EXEC + location.search;
+  var ua = navigator.userAgent || '';
+  var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Zalo/i.test(ua);
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var link = target;
+  if (inApp && android) {
+    link = 'intent://' + target.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  } else if (inApp && ios) {
+    link = 'x-safari-' + target;
+  }
+  document.getElementById('nutVao').href = link;
+
+  document.getElementById('nutCopy').onclick = function () {
+    var nut = this;
+    function xong() { nut.textContent = '✅ Đã sao chép – dán vào Chrome / Safari'; }
+    function cachCu() {
+      var t = document.createElement('textarea');
+      t.value = target; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); xong(); } catch (e) { prompt('Sao chép link này:', target); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(target).then(xong, cachCu);
+    } else { cachCu(); }
+  };
+
+  if (inApp) {
+    document.getElementById('hd').style.display = 'block';
+    if (android) { setTimeout(function () { location.href = link; }, 400); }
+  } else {
+    location.replace(target);
+  }
+})();
+</script>
+</body>
+</html>
